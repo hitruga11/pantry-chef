@@ -9,6 +9,13 @@ export const uiCopy = {
       "Введите ингредиенты через запятую, и мы подберем идеальный рецепт.",
     searchPlaceholder: "курица, сыр, чеснок...",
     searchButtonAria: "Найти рецепты",
+    searchButtonLabel: "Найти",
+    inputLabel: "Ингредиенты",
+    loading: "Ищем подходящие рецепты...",
+    emptyQueryError: "Введите хотя бы один ингредиент для поиска.",
+    emptyResults: "По вашему запросу ничего не найдено. Попробуйте другие ингредиенты.",
+    fallbackError: "Не удалось загрузить рецепты. Попробуйте снова.",
+    missingIngredientsLabel: "Не хватает ингредиентов",
   },
   links: {
     githubRepo: "https://github.com",

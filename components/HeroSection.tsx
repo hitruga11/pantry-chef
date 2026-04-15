@@ -1,7 +1,27 @@
 import { uiCopy } from "@/lib/ui-copy";
 import { IngredientSearch } from "@/components/IngredientSearch";
+import { RecipeCard } from "@/lib/spoonacular";
+import { RecipesGrid } from "@/components/RecipesGrid";
 
-export const HeroSection = () => (
+type HeroSectionProps = {
+  ingredients: string;
+  loading: boolean;
+  recipes: RecipeCard[];
+  hasSearched: boolean;
+  error: string | null;
+  onIngredientsChange: (value: string) => void;
+  onSearch: () => void;
+};
+
+export const HeroSection = ({
+  ingredients,
+  loading,
+  recipes,
+  hasSearched,
+  error,
+  onIngredientsChange,
+  onSearch,
+}: HeroSectionProps) => (
   <section
     className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 pb-16 pt-8 text-center sm:px-6 sm:pt-12"
     aria-labelledby="hero-title"
@@ -16,7 +36,18 @@ export const HeroSection = () => (
       {uiCopy.hero.subtitle}
     </p>
     <div className="mt-10 flex w-full justify-center">
-      <IngredientSearch />
+      <IngredientSearch
+        ingredients={ingredients}
+        loading={loading}
+        onIngredientsChange={onIngredientsChange}
+        onSearch={onSearch}
+      />
     </div>
+    <RecipesGrid
+      recipes={recipes}
+      loading={loading}
+      hasSearched={hasSearched}
+      error={error}
+    />
   </section>
 );
